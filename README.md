@@ -1,7 +1,15 @@
-# Yolo_test
+# 慧眸智检 · 行李 X 光图像查看与标注
 
-基于 Ultralytics YOLO11（OBB 旋转框检测）的 X 光违禁品检测项目。仓库内置完整的 `ultralytics-main` 源码，并在其基础上做了定制：新增 `yoloxray` 模型结构（在 YOLO11 OBB 头部加入 `GlobalContext` 模块），配套 `OPIXray` 数据集配置（folding、straight、scissor、utility、multi-tool 等刀具类别），用于安检 X 光图像中的违禁品识别。项目提供 `UI.py` 桌面客户端（PyQt5 + OpenCV），支持加载 `.pt` 模型、对图片/视频进行检测并保存标注结果。
+这是慧眸智检的桌面演示工程。窗口左侧显示原图，右侧显示带标注的结果，便于逐项对照。客户端使用 PyQt5 绘制窗口、OpenCV 读取图像，模型部分基于仓库内的 Ultralytics 源码。
 
-## 截图
+## 桌面客户端实拍
 
-![](https://raw.githubusercontent.com/Tully-L/Yolo_test/master/ultralytics-main/ultralytics/images/xray_hard02907.png)
+![运行中的桌面客户端，左侧是原图，右侧用方框标出日常工具，下方是文件和显示按钮](docs/desktop-preview.png)
+
+图中是作品集公开演示时的窗口，截取了双栏预览和底部按钮。当前源码保留了该布局，并提供视频入口。
+
+## 查看项目
+
+- 在 GitHub 上打开 [UI.py](ultralytics-main/UI.py) 即可查看桌面端实现。`MainWindow` 负责双栏预览、文件选择与结果窗口，`Worker` 负责模型和图像处理。
+- 客户端可读取单张图片、图片文件夹或视频，显示物体类别与数量，并保存单张图片的标注结果。
+- 仓库还保留了 [Ultralytics 工程](ultralytics-main)、YOLO11 OBB 的 `yoloxray` 定制结构，以及 OPIXray、PIDray 数据集配置。上方实拍可以直接查看，无需安装 Python 或下载模型。
